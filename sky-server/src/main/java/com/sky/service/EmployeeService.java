@@ -25,4 +25,6 @@ public interface EmployeeService {
      * 分页查询
      */
     PageResult findEmployee(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void stopOrStart(Integer status, long id);
 }

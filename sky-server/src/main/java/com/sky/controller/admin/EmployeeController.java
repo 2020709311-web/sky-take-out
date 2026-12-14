@@ -94,4 +94,16 @@ public class EmployeeController {
         PageResult pageResult = employeeService.findEmployee(employeePageQueryDTO);
         return Result.success(pageResult);
     }
+
+    /**
+     * 启用禁用员工账号
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用员工账号")
+    public Result stopOrStart(@PathVariable Integer status, long id) {
+        log.info("员工id：{}，账号状态：{}", id, status);
+        employeeService.stopOrStart(status, id);
+        return Result.success();
+    }
+
 }

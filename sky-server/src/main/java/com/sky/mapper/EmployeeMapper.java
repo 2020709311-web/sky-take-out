@@ -31,4 +31,10 @@ public interface EmployeeMapper {
      *分页查询全部员工
      */
     Page<Employee> selectAll(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 启用禁用员工账号
+     * @param employee
+     */
+    void update(Employee employee);
 }

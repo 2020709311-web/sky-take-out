@@ -101,4 +101,14 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         return new PageResult(p.getTotal(), p.getResult());
     }
+
+    @Override
+    public void stopOrStart(Integer status, long id) {
+        //将属性封装到实体类，便于接口复用
+        Employee employee = new Employee();
+        employee.setStatus(status);
+        employee.setId(id);
+
+        employeeMapper.update(employee);
+    }
 }
