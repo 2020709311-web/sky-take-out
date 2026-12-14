@@ -33,8 +33,14 @@ public interface EmployeeMapper {
     Page<Employee> selectAll(EmployeePageQueryDTO employeePageQueryDTO);
 
     /**
-     * 启用禁用员工账号
+     * 修改员工信息
      * @param employee
      */
     void update(Employee employee);
+
+    /**
+     * 查询回显
+     */
+    @Select("select * from employee where id = #{id}")
+    Employee selectById(Long id);
 }

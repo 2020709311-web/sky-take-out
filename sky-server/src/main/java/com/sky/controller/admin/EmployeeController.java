@@ -106,4 +106,27 @@ public class EmployeeController {
         return Result.success();
     }
 
+    /**
+     * 查询回显
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("查询回显")
+    public Result<Employee> findById(@PathVariable Long id) {
+        log.info("要查询的员工id：{}", id);
+        Employee e = employeeService.findById(id);
+        return Result.success(e);
+    }
+
+    /**
+     * 编辑员工
+     */
+    @PutMapping
+    @ApiOperation("编辑员工")
+    public Result update(@RequestBody EmployeeDTO employeeDTO) {
+        log.info("编辑员工信息：{}", employeeDTO);
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
+
+
 }

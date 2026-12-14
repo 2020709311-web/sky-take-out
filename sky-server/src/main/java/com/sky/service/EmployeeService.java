@@ -27,4 +27,17 @@ public interface EmployeeService {
     PageResult findEmployee(EmployeePageQueryDTO employeePageQueryDTO);
 
     void stopOrStart(Integer status, long id);
+
+    /**
+     * 查询回显
+     * @param id
+     * @return
+     */
+    Employee findById(Long id);
+
+    /**
+     * 编辑员工信息
+     * @param employeeDTO
+     */
+    void update(EmployeeDTO employeeDTO);
 }
